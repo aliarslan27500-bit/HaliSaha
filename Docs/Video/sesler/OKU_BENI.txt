@@ -1,0 +1,25 @@
+ELEVENLABS SESLERİ BU KLASÖRE
+==============================
+Her cümleyi ElevenLabs'te AYRI AYRI seslendirip indirin ve aşağıdaki numarayla
+bu klasöre kaydedin (01.mp3, 02.mp3 ... 12.mp3). mp3, wav veya m4a olabilir.
+Sonra Docs\Video klasöründe VIDEO_OLUSTUR.ps1'i çalıştırın: video bu seslere göre
+yeniden zamanlanır, karakterin ağzı da yeni sese göre hareket eder.
+Dosyası olmayan cümleyi eski ses (Tolga) okur.
+
+01  Halı sahanızı hâlâ defterle mi yönetiyorsunuz?
+02  Çakışan rezervasyonlar, unutulan ödemeler, kaybolan gelirler...
+03  Artık hepsine son!
+04  Karşınızda Halı Saha Yönetim Sistemi! Tüm işletmeniz, tek bir ekranda.
+05  Günün özeti, sahaların anlık durumu ve günlük gelir; hepsi bir bakışta.
+06  Yeni rezervasyon saniyeler içinde hazır, ücret otomatik hesaplanır.
+07  Dolu saate kayıt mı? Sistem anında uyarır. Çift rezervasyon tarihe karışıyor!
+08  Hangi saha ne zaman boş, tek bakışta görün. Çift tıklayın, rezervasyon hazır.
+09  Bekleyen ödemeleri tek tıkla tahsil edin, hiçbir alacak kaçmasın.
+10  Gelirinizi ve saha doluluğunu grafiklerle takip edin, raporları Excel'e aktarın.
+11  Sahalar, müşteriler, takımlar ve gelir takibi; hepsi tek panelde.
+12  Halı Saha Yönetim Sistemi. Sahanız sizde, gerisi bizde!
+
+İpuçları
+- Model: "Eleven Multilingual v2" (Türkçe için en iyisi). Erkek, enerjik bir reklam sesi seçin.
+- Bütün cümlelerde aynı sesi ve aynı ayarları kullanın.
+- Toplam süre 1:30'u geçerse betik uyarı verir; o zaman hızı biraz artırın.

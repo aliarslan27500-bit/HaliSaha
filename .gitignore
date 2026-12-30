@@ -1,0 +1,9 @@
+# Derleme ciktilari (Visual Studio kendisi olusturur)
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Gecici kayitlar
+_log.txt

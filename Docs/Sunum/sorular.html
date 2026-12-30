@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Halı Saha Yönetim Sistemi - Hocanın Soracağı Sorular</title>
+<style>
+@page { size: A4; margin: 14mm 15mm; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 10.6pt/1.45 "Segoe UI", sans-serif; color: #1f2937; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+header { background: #0f172a; color: #fff; padding: 5mm 6mm; border-radius: 2mm; margin-bottom: 5mm; }
+h1 { font-size: 17pt; margin: 0; line-height: 1.2; } header p { margin: 1mm 0 0; color: #cbd5e1; font-size: 10pt; }
+h2 { font-size: 12.5pt; color: #15803d; margin: 5mm 0 2mm; break-after: avoid; }
+.q { break-inside: avoid; margin: 0 0 3.4mm; }
+.q b.s { display: block; font-size: 11.2pt; color: #0f172a; }
+.q p { margin: .4mm 0 0; }
+code, pre { font-family: Consolas, monospace; font-size: 9.6pt; } code { background: #f3f4f6; padding: 0 1mm; }
+pre { background: #f3f4f6; margin: 1.5mm 0; padding: 2mm 3mm; border-radius: 1.5mm; }
+table { width: 100%; border-collapse: collapse; font-size: 10pt; break-inside: avoid; } td { padding: 1.3mm 2mm; border-bottom: .2mm solid #e5e7eb; vertical-align: top; } td:first-child { width: 42%; font-weight: 600; }
+.box { break-inside: avoid; background: #fef9c3; border-radius: 2mm; padding: 3mm 4mm; margin-top: 4mm; } .box p { margin: 0 0 1.2mm; } .box p:last-child { margin: 0; }
+</style></head><body>
+<header><h1>Hocanın soracağı ana sorular</h1><p>Halı Saha Yönetim Sistemi. Cevapları ezberleme, kendi cümlenle anlat.</p></header>
+
+<h2>Genel ve altyapı</h2>
+<div class="q"><b class="s">1. Projen ne yapıyor, neden yaptın?</b><p>Halı saha işletmesinin rezervasyon, saha, müşteri, takım ve ödeme işlerini tek programdan yönetiyor. Defterle çalışınca aynı saate iki takım yazılabiliyor ve ödemeler unutuluyor. Program bu ikisini önlüyor.</p></div>
+<div class="q"><b class="s">2. Ne kullandın, altyapısı ne?</b><p>Dil <b>C#</b>, arayüz <b>Windows Forms</b>, altyapı <b>.NET Framework 4.8</b>, veritabanı <b>SQL Server (LocalDB)</b>, bağlantı <b>ADO.NET</b>, geliştirme ortamı <b>Visual Studio</b>. Hazır bir ek kütüphane kullanmadım; grafikler de <b>GDI+</b> ile çiziliyor.</p></div>
+<div class="q"><b class="s">3. Projenin yapısı nasıl?</b><p>Katmanlı: <b>Form → DataService → SQL Server</b>. SQL sorguları formlarda değil; formların hepsi <code>DataService</code> sınıfını çağırır. <code>Models</code> klasöründe veri sınıfları (Reservation, Customer, Payment…), <code>Helpers</code> klasöründe ortak görünüm kodları var. Toplam 17 form bulunuyor.</p></div>
+<div class="q"><b class="s">4. Veritabanı var mı, veriler nerede tutuluyor?</b><p>Evet, <b>SQL Server</b>. Veritabanının adı <code>HaliSahaDB</code>, 8 tablo var: Rezervasyonlar, Musteriler, Sahalar, Takimlar, Odemeler, Kullanicilar, Ayarlar, Bildirimler. Program kapansa da kayıtlar kalıyor. İlk açılışta veritabanı yoksa program kendisi kuruyor ve örnek kayıtları ekliyor.</p></div>
+<div class="q"><b class="s">5. SQL’e nasıl bağlandın, SQL Injection’a karşı ne yaptın?</b><p>ADO.NET ile: <code>SqlConnection</code> bağlantıyı açıyor, <code>SqlCommand</code> sorguyu çalıştırıyor, <code>SqlDataReader</code> satırları okuyor. Bağlantı cümlesi <code>App.config</code> dosyasında. Değerleri sorguya metin olarak eklemiyorum, <b>parametre</b> (<code>@Id</code>, <code>@Name</code>) olarak veriyorum. SQL Injection’ı bu engelliyor.</p></div>
+<div class="q"><b class="s">6. Tablolar arasında ilişki var mı?</b><p>Var. Rezervasyonda müşteri ve saha adı değil <b>Id’leri</b> duruyor (<b>foreign key</b>), adlar <b>JOIN</b> ile geliyor. Rezervasyon silinince ödemeleri de siliniyor (<code>ON DELETE CASCADE</code>). Rezervasyon ve ödemesi <b>transaction</b> içinde kaydediliyor: ya ikisi birden kaydedilir ya hiçbiri.</p></div>
+
+<h2>Çalışma mantığı</h2>
+<div class="q"><b class="s">7. Aynı saate iki rezervasyonu nasıl engelliyorsun? <span style="color:#b45309">(en önemlisi)</span></b><p>Kaydetmeden önce aynı sahada ve aynı günde, iptal edilmemiş kayıtlara bakıyorum. Saatler kesişiyorsa kaydetmiyor:</p><pre>yeniBaşlangıç &lt; eskiBitiş  &amp;&amp;  yeniBitiş &gt; eskiBaşlangıç</pre><p>Örnek: 19–21 doluyken 20–22 yazılamaz, 21–22 yazılabilir.</p></div>
+<div class="q"><b class="s">8. Başka hangi kontroller var?</b><p>Geçmiş saate ve bakımdaki sahaya rezervasyon alınmaz. Ayarlardan kapatılırsa hafta sonuna da alınmaz. Müşteri adı ve telefon zorunludur.</p></div>
+<div class="q"><b class="s">9. Ödeme nasıl işliyor?</b><p>Her rezervasyon için ödeme kaydı açılır. “Tahsil Et” denince ödeme ve rezervasyon birlikte “Ödendi” olur. Kısmi ödemede tutarın yarısı ödenmiş, yarısı bekliyor görünür. Rezervasyon iptal edilirse alınan ödeme “İade Edildi” olur. 18:00’den sonra akşam ücreti uygulanır.</p></div>
+<div class="q"><b class="s">10. Sayfalar nasıl açılıyor?</b><p>Ana pencere <code>FrmMain</code>. Menüden seçilen form ayrı pencere olarak değil, ana penceredeki panelin içinde açılıyor. Bunun için formun <code>TopLevel</code> özelliği <code>false</code> yapılıyor.</p></div>
+<div class="q"><b class="s">11. Grafikleri nasıl çizdin?</b><p>Panelin <code>Paint</code> olayında, GDI+ ile. En büyük değer panelin yüksekliğine denk geliyor, diğer sütunlar ona oranlanıyor.</p></div>
+
+<h2>Yorum soruları</h2>
+<div class="q"><b class="s">12. Neden web değil masaüstü?</b><p>İşletme tek bilgisayardan yönetiliyor ve internet gerekmeden çalışıyor.</p></div>
+<div class="q"><b class="s">13. Eksiği ne, nasıl geliştirirsin?</b><p>Şifreleri hash’leyerek saklamak (şu an düz metin), yönetici ve personel yetkilerini ayırmak, SMS hatırlatmasını gerçekten göndermek ve müşteriler için online rezervasyon.</p></div>
+<div class="q"><b class="s">14. Yardım ya da yapay zekâ kullandın mı?</b><p>Doğrusunu söyle: hangi kısımlarda yardım aldığını belirt, ardından 7. sorudaki kontrolü kod üzerinde anlat. Anladığını göstermek en iyi cevaptır.</p></div>
+
+<h2>“Kodda göster” derse</h2>
+<table>
+<tr><td>Saat çakışma kontrolü</td><td><code>Data/DataService.cs</code> → <code>IsSlotAvailable</code></td></tr>
+<tr><td>Rezervasyon kaydetme ve uyarılar</td><td><code>Forms/FrmAddReservation.cs</code> → <code>btnSave_Click</code></td></tr>
+<tr><td>SQL bağlantısı</td><td><code>App.config</code> ve <code>Data/Db.cs</code></td></tr>
+<tr><td>Tablolar</td><td><code>Database/HaliSahaDB.sql</code></td></tr>
+<tr><td>SSMS sorguları</td><td><code>Database/Hocaya_Goster.sql</code></td></tr>
+<tr><td>Giriş kontrolü</td><td><code>Data/DataService.cs</code> → <code>Login</code></td></tr>
+<tr><td>Sayfa açma</td><td><code>Forms/FrmMain.cs</code> → <code>OpenPage</code></td></tr>
+<tr><td>Grafik çizimi</td><td><code>Helpers/ChartHelper.cs</code> → <code>DrawBarChart</code></td></tr>
+</table>
+
+<div class="box"><p><b>Sunumda dikkat et</b></p>
+<p>SQL’i kanıtlamak için: rezervasyon ekle, programı <b>kapatıp aç</b>, kaydın durduğunu göster.</p>
+<p>Tabloları göstermek için SSMS’te sunucu adı <code>(localdb)\MSSQLLocalDB</code>, kimlik doğrulama Windows.</p>
+<p>Gösterim sırası: giriş → yeni rezervasyon ekle → aynı saati tekrar dene (engellediğini göster) → takvim → ödeme tahsil et → raporlar.</p>
+<p>Denemeyi <b>ertesi günün tarihiyle</b> yap; bugünün geçmiş saatlerine kayıt alınmaz. Saha 4 bilerek bakımda.</p></div>
+</body></html>

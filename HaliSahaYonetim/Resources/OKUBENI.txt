@@ -1,0 +1,2 @@
+Bu klasör ikon, ses gibi ek kaynak dosyaları içindir.
+Visual Studio > Proje > Özellikler > Kaynaklar (Resources) bölümünden de resim eklenebilir.

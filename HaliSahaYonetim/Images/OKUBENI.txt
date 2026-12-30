@@ -1,0 +1,2 @@
+Bu klasöre logo, saha fotoğrafı gibi resim dosyaları konulabilir.
+Şu an görseller kod ile çizildiği için klasör boştur.
